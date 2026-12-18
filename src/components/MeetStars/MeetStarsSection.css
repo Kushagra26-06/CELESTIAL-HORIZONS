@@ -1,0 +1,75 @@
+.meet-stars-section {
+  background: linear-gradient(180deg, #050817 0%, #0a1029 50%, #050817 100%);
+}
+
+.meet-stars-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.meet-stars-stage {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.star-3d-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: radial-gradient(circle at center, rgba(16, 27, 58, 0.55), rgba(5, 8, 23, 0.95));
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.star-3d-viewport:active {
+  cursor: grabbing;
+}
+
+.drag-hint {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(5, 8, 23, 0.7);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+.star-profile-pane h3 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.star-profile-summary {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .meet-stars-stage {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}

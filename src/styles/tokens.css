@@ -1,0 +1,30 @@
+:root {
+  /* Core Palette */
+  --bg-primary: #02040d;
+  --bg-secondary: #070e24;
+  --accent-gold: #e9c878;
+  --nebula-purple: #9274e8;
+  --text-primary: #f1f2ff;
+  --text-secondary: #aeb8d8;
+
+  /* Derived Surfaces & Borders */
+  --glass-bg: rgba(16, 27, 58, 0.42);
+  --glass-bg-hover: rgba(16, 27, 58, 0.65);
+  --border-subtle: rgba(241, 242, 255, 0.12);
+  --border-glow: rgba(233, 200, 120, 0.35);
+  --border-purple: rgba(146, 116, 232, 0.3);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Radii */
+  --nav-height: 64px;
+  --radius-pill: 9999px;
+  --radius-card: 16px;
+  --radius-modal: 24px;
+
+  /* Transitions */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}

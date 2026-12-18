@@ -1,0 +1,106 @@
+.formation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 1.5rem 2.5rem;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.formation-exit-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(2, 4, 13, 0.55);
+  border: 1px solid rgba(241, 242, 255, 0.18);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.formation-exit-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+}
+
+.formation-header {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.formation-kicker {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.formation-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+.formation-stage {
+  width: min(86vw, 560px);
+  aspect-ratio: 1 / 1;
+}
+
+.formation-stage.is-3d {
+  width: min(92vw, 760px);
+  height: min(62vh, 540px);
+  aspect-ratio: auto;
+}
+
+.formation-progress-wrap {
+  width: min(86vw, 420px);
+  text-align: center;
+}
+
+.formation-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(241, 242, 255, 0.12);
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.formation-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #e9c878);
+  animation-name: formationProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes formationProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.formation-status {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}

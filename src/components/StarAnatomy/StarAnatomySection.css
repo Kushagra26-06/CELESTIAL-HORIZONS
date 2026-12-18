@@ -1,0 +1,90 @@
+.star-anatomy-section {
+  background: radial-gradient(circle at 50% 50%, #0d1633 0%, #050817 75%);
+}
+
+.anatomy-stage {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.anatomy-3d-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.anatomy-3d-viewport {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: radial-gradient(circle at center, rgba(16, 27, 58, 0.55), rgba(5, 8, 23, 0.95));
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.anatomy-3d-viewport:active {
+  cursor: grabbing;
+}
+
+.anatomy-layer-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.anatomy-layer-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(241, 242, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.anatomy-layer-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(241, 242, 255, 0.28);
+}
+
+.anatomy-layer-btn.is-active {
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+  background: rgba(233, 200, 120, 0.12);
+}
+
+.anatomy-detail-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
+}
+
+.anatomy-desc {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+  .anatomy-stage {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+  .anatomy-layer-list {
+    grid-template-columns: 1fr;
+  }
+}

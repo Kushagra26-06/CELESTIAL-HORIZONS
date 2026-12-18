@@ -1,0 +1,130 @@
+.realistic-sky-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: radial-gradient(circle at 50% 45%, #071029 0%, #02040d 100%);
+  border-radius: inherit;
+}
+
+.realistic-sky-svg.is-transparent-bg {
+  background: transparent;
+}
+
+.field-star-twinkle {
+  animation: microTwinkle 3.8s ease-in-out infinite;
+}
+
+@keyframes microTwinkle {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.75; }
+}
+
+/* Shiny dotted lines */
+.dotted-segment {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.dotted-segment.is-drawn {
+  opacity: 1;
+}
+
+.dotted-line-glow {
+  stroke: rgba(233, 200, 120, 0.35);
+  stroke-width: 1.05;
+  stroke-dasharray: 0.7 1.7;
+  stroke-linecap: round;
+}
+
+.dotted-line-core {
+  stroke: rgba(255, 244, 210, 0.88);
+  stroke-width: 0.42;
+  stroke-dasharray: 0.7 1.7;
+  stroke-linecap: round;
+}
+
+.dotted-segment.is-drawn .dotted-line-core,
+.dotted-segment.is-drawn .dotted-line-glow {
+  animation: shimmerFlow 3.2s linear infinite;
+}
+
+.dotted-segment.is-highlighted .dotted-line-glow {
+  stroke: rgba(233, 200, 120, 0.75);
+  stroke-width: 1.35;
+}
+
+.dotted-segment.is-highlighted .dotted-line-core {
+  stroke: #ffffff;
+  stroke-width: 0.55;
+}
+
+@keyframes shimmerFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -4.8;
+  }
+}
+
+/* Pinpoint stars ignition */
+.realistic-star-node {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.realistic-star-node.is-ignited {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.realistic-star-node.is-clickable {
+  cursor: pointer;
+}
+
+.star-ignite-ring {
+  opacity: 0;
+}
+
+.realistic-star-node.is-ignited .star-ignite-ring {
+  animation: ignitePulse 1.1s ease-out forwards;
+}
+
+@keyframes ignitePulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.star-reticle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reticleSpin 14s linear infinite;
+}
+
+@keyframes reticleSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.realistic-star-label {
+  fill: rgba(214, 224, 248, 0.82);
+  font-size: 2.65px;
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.realistic-star-label.is-selected {
+  fill: #e9c878;
+  font-weight: 500;
+}
