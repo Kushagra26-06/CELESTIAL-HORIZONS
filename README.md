@@ -10,25 +10,32 @@ An immersive, cinematic 3D astronomy experience built with React, Three.js, Reac
 
 ---
 
-![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=050817)
-![Vite](https://img.shields.io/badge/Vite-6.0.5-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=050817)
-![Three.js](https://img.shields.io/badge/Three.js-0.170.0-FFFFFF?style=flat-square&logo=threedotjs&logoColor=white&labelColor=050817)
-![R3F](https://img.shields.io/badge/React_Three_Fiber-8.17.10-E9C878?style=flat-square&labelColor=050817)
-![GSAP](https://img.shields.io/badge/GSAP-3.12.5-88CE02?style=flat-square&logo=greensock&logoColor=white&labelColor=050817)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.15.0-9274E8?style=flat-square&logo=framer&logoColor=white&labelColor=050817)
+![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=02040d)
+![Vite](https://img.shields.io/badge/Vite-6.0.5-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=02040d)
+![Three.js](https://img.shields.io/badge/Three.js-0.170.0-FFFFFF?style=flat-square&logo=threedotjs&logoColor=white&labelColor=02040d)
+![R3F](https://img.shields.io/badge/React_Three_Fiber-8.17.10-E9C878?style=flat-square&labelColor=02040d)
+![GSAP](https://img.shields.io/badge/GSAP-3.12.5-88CE02?style=flat-square&logo=greensock&logoColor=white&labelColor=02040d)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.15.0-9274E8?style=flat-square&logo=framer&logoColor=white&labelColor=02040d)
 
 </div>
 
 ---
 
+## 🎯 Purpose
+
+**Celestial Horizons** transforms astronomy from static textbook diagrams into an interactive, visual journey across the night sky. Visitors can watch constellations ignite step by step, inspect real-time boiling 3D stars, explore a NASA-style stepped cutaway of a star's interior, and see how deep-space structures assemble in 3D space.
+
+---
+
 ## 🌌 Live Space Atmosphere
 
-Across every page, **Celestial Horizons** renders a persistent 3D live-wallpaper sky (`src/components/Background/LiveSpaceBackground.jsx`):
+Across every page, **Celestial Horizons** renders a steady, persistent 3D live-wallpaper sky (`src/components/Background/LiveSpaceBackground.jsx`):
 
-- **Custom GLSL Twinkling Starfield:** Thousands of pinpoint stars with blackbody-inspired colors and per-star scintillation shaders.
-- **Shooting Stars:** 10 staggered, subtle meteor trails streaking across the deep-blue cosmos.
+- **Procedural Milky Way Dust Band:** Custom fBm GLSL shader rendering a faint diagonal galactic band with dark dust lanes.
+- **GLSL Twinkling Starfield & Hero Stars:** Thousands of pinpoint stars with blackbody-inspired colors and per-star scintillation shaders, tuned so foreground formations stay crisp.
+- **Tapered Meteors & Distant Comets:** 10 staggered falling meteors with feathered tails plus slow drifting comets with glowing icy comas and ion tails.
 - **Orbital Satellites:** 3D metallic satellites with illuminated solar arrays gliding through space.
-- **Cursor Parallax:** Gentle camera tracking that responds smoothly to pointer movement while respecting `prefers-reduced-motion` and device power limits.
+- **Accessibility & Performance:** Respects `prefers-reduced-motion` and scales particle counts for lower-power devices.
 
 ---
 
@@ -43,18 +50,18 @@ Across every page, **Celestial Horizons** renders a persistent 3D live-wallpaper
 3. **Star Stories (`#stars-behind`)**
    - Interactive constellation and star telemetry explorer displaying **Distance from Earth, Temperature, Colour, Spectral Class, Luminosity, Size vs. Sun**, and scientific facts.
 4. **Stars (`#stars`)**
-   - Interactive, rotatable 3D star models with convective plasma granulation and soft corona glow for **Sirius, Betelgeuse, Rigel, Polaris, Vega, and Arcturus**.
+   - Interactive, rotatable 3D star models powered by a real-time **GLSL boiling plasma shader** with stellar limb-darkening and Fresnel rim glow for **Sirius, Betelgeuse, Rigel, Polaris, Vega, and Arcturus**.
 5. **Anatomy (`#star-anatomy`)**
-   - Interactive 3D cutaway cross-section of a star (**Core, Radiative Zone, Convective Zone, Photosphere, Chromosphere, Corona**) with selectable layers and a 10-second 3D layer-assembly **Formation Process**.
+   - **NASA-style opaque stepped 3D cutaway** of a star's interior and atmosphere (**Core, Radiative Zone, Convective Zone, Photosphere, Chromosphere, Corona**) with distinct astrophysical colors, plasma textures, interactive layer highlighting, and a 10-second 3D layer-assembly **Formation Process**.
 6. **Zodiac (`#zodiac`)**
    - All **12 astronomical zodiac constellations** (*Aries* through *Pisces*) along the ecliptic, with star maps, Sun transit dates, mythology, and a clear explanation of **Astronomy vs. Astrology**.
 7. **Deep Space (`#deep-space`)**
-   - Interactive 3D particle visualizations for **The Milky Way, Nebulae, Open Star Clusters, Globular Clusters, External Galaxies, and Supernova Remnants**, plus a 10-second circular swirl-to-form **Formation Process**.
+   - Six distinct 3D particle geometries: **The Milky Way** (barred spiral), **Nebulae** (layered ionized gas pockets), **Open Star Clusters**, **Globular Clusters** (dense spherical core), **External Galaxies** (4-arm spiral), and **Supernova Remnants** (expanding shockwave shell), each with a 10-second circular swirl-to-form **Formation Process**.
 8. **Explorer (`#sky-explorer`)**
-   - Virtual planetarium with a full-website **Star & Constellation Dropdown**, live moving 3D/constellation previews, and a **Full Sky Map** mode with pan, zoom, and toggleable constellation lines.
+   - Virtual planetarium featuring a categorized **Star & Constellation Dropdown** covering every object on the site, live moving 3D/constellation focused previews, and a **Full Sky Map** mode with white constellation labels, pan, zoom, and toggleable constellation lines.
 
 ### ✦ Full-Sky Formation Process (~10 Seconds)
-Clicking the green **Formation Process** button on Constellations, Star Stories, Anatomy, Zodiac, or Deep Space hides page boxes while keeping the live 3D space background active, animating the selected structure step-by-step over ~10 seconds before automatically returning to the page.
+Clicking the green **Formation Process** button on Constellations, Star Stories, Anatomy, Zodiac, or Deep Space hides page panels while keeping the live 3D space background active, animating the selected structure step-by-step over ~10 seconds before automatically returning to the page.
 
 ---
 
@@ -63,9 +70,9 @@ Clicking the green **Formation Process** button on Constellations, Star Stories,
 | Technology | Purpose |
 | :--- | :--- |
 | **React 18 + Vite 6** | Component architecture & fast dev/build pipeline |
-| **Three.js + `@react-three/fiber` + `@react-three/drei`** | 3D starfields, GLSL shaders, satellites, 3D stars, cutaway anatomy & deep-space particle systems |
+| **Three.js + `@react-three/fiber` + `@react-three/drei`** | 3D starfields, GLSL plasma & Milky Way shaders, satellites, stepped 3D cutaway & deep-space geometries |
 | **GSAP** | Animation sequencing & scroll utilities |
-| **Framer Motion** | Smooth page, modal, and telemetry transitions |
+| **Framer Motion** | Modal, telemetry, and overlay transitions |
 | **Lucide React** | Minimalist astronomy & UI iconography |
 | **CSS Custom Properties** | Deep-space midnight palette (`#02040d`, `#070e24`, `#e9c878`, `#9274e8`), glassmorphism, and responsive layouts |
 
@@ -74,6 +81,7 @@ Clicking the green **Formation Process** button on Constellations, Star Stories,
 ## 📁 Project Structure
 
 ```text
+├── .gitignore
 ├── index.html
 ├── package.json
 ├── vite.config.js
@@ -87,7 +95,7 @@ Clicking the green **Formation Process** button on Constellations, Star Stories,
     ├── hooks/
     │   └── useMotionPreference.js       # Reduced-motion & device-tier detection
     ├── utils/
-    │   └── spaceTextures.js             # Procedural star sprites & plasma textures
+    │   └── spaceTextures.js             # Procedural star sprites, meteor tails & plasma textures
     ├── data/
     │   ├── constellations.js            # 8 constellations + star telemetry (NASA/IAU)
     │   ├── featuredStars.js             # Individual 3D star profiles
