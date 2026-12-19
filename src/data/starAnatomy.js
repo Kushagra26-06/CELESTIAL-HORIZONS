@@ -6,7 +6,7 @@ export const STAR_LAYERS = [
     id: 'core',
     name: 'Core',
     radius: 0.55,
-    color: '#FFF6D6',
+    color: '#FFF9E6',
     temperature: '~15,000,000 K',
     depth: 'Innermost 25% of radius',
     description:
@@ -16,7 +16,7 @@ export const STAR_LAYERS = [
     id: 'radiative',
     name: 'Radiative Zone',
     radius: 0.95,
-    color: '#FFD166',
+    color: '#F5D061',
     temperature: '7,000,000 K → 2,000,000 K',
     depth: '25% to 70% of radius',
     description:
@@ -26,7 +26,7 @@ export const STAR_LAYERS = [
     id: 'convective',
     name: 'Convective Zone',
     radius: 1.35,
-    color: '#F77F00',
+    color: '#C8371D',
     temperature: '2,000,000 K → 5,700 K',
     depth: '70% to 100% of radius',
     description:
@@ -36,7 +36,7 @@ export const STAR_LAYERS = [
     id: 'photosphere',
     name: 'Photosphere',
     radius: 1.52,
-    color: '#FF9E2C',
+    color: '#FF9F1C',
     temperature: '~5,778 K',
     depth: '~400 km thick',
     description:
@@ -46,7 +46,7 @@ export const STAR_LAYERS = [
     id: 'chromosphere',
     name: 'Chromosphere',
     radius: 1.66,
-    color: '#E63946',
+    color: '#E02F75',
     temperature: '4,000 K → 20,000 K',
     depth: '~2,000 km thick',
     description:
@@ -56,7 +56,7 @@ export const STAR_LAYERS = [
     id: 'corona',
     name: 'Corona',
     radius: 1.88,
-    color: '#9274E8',
+    color: '#8466E8',
     temperature: '1,000,000+ K',
     depth: 'Extends millions of km into space',
     description:

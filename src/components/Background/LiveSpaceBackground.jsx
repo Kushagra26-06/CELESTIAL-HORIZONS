@@ -132,8 +132,8 @@ const STAR_FRAGMENT_SHADER = `
     if (d > 0.5) discard;
 
     float core = exp(-d * 14.0);
-    float halo = exp(-d * 5.2) * 0.45;
-    float intensity = core + halo;
+    float halo = exp(-d * 5.2) * 0.32;
+    float intensity = (core + halo) * 0.55;
 
     gl_FragColor = vec4(vColor, intensity * vAlpha);
   }
@@ -169,7 +169,7 @@ function TwinklingStarfield({ count, prefersReducedMotion }) {
       pos[i3 + 2] = radius * Math.cos(phi);
 
       const c = palette[Math.floor(Math.random() * palette.length)];
-      const brightness = 0.55 + Math.random() * 0.45;
+      const brightness = 0.28 + Math.random() * 0.38;
       col[i3] = c.r * brightness;
       col[i3 + 1] = c.g * brightness;
       col[i3 + 2] = c.b * brightness;
@@ -234,7 +234,7 @@ function BrightHeroStars({ prefersReducedMotion }) {
         ((i * 41.7) % 24) - 12,
         -22 - (i % 6) * 4,
       ],
-      scale: 0.75 + (i % 4) * 0.3,
+      scale: 0.45 + (i % 4) * 0.16,
       color: colors[i % colors.length],
       phase: i * 0.9,
     }));
@@ -245,7 +245,7 @@ function BrightHeroStars({ prefersReducedMotion }) {
     const t = state.clock.getElapsedTime();
     groupRef.current.children.forEach((sprite, idx) => {
       const s = heroStars[idx];
-      sprite.material.opacity = 0.55 + 0.35 * Math.sin(t * 1.4 + s.phase);
+      sprite.material.opacity = 0.2 + 0.16 * Math.sin(t * 1.4 + s.phase);
     });
   });
 

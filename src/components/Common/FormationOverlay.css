@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 2rem 1.5rem 2.5rem;
-  background: transparent;
+  background: radial-gradient(circle at center, rgba(2, 4, 13, 0.52) 0%, rgba(2, 4, 13, 0.22) 100%);
   pointer-events: auto;
 }
 
