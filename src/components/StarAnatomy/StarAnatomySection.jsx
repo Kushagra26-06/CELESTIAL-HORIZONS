@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { STAR_LAYERS } from '../../data/starAnatomy';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
@@ -71,29 +70,20 @@ export default function StarAnatomySection({ onPlayFormation }) {
             ))}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeLayer.id}
-              className="anatomy-detail-card"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-            >
-              <h3>{activeLayer.name}</h3>
-              <div className="telemetry-stats">
-                <div className="stat-box">
-                  <span className="stat-label">Temperature</span>
-                  <span className="stat-value">{activeLayer.temperature}</span>
-                </div>
-                <div className="stat-box">
-                  <span className="stat-label">Region / Depth</span>
-                  <span className="stat-value">{activeLayer.depth}</span>
-                </div>
+          <div className="anatomy-detail-card">
+            <h3>{activeLayer.name}</h3>
+            <div className="telemetry-stats">
+              <div className="stat-box">
+                <span className="stat-label">Temperature</span>
+                <span className="stat-value">{activeLayer.temperature}</span>
               </div>
-              <p className="anatomy-desc">{activeLayer.description}</p>
-            </motion.div>
-          </AnimatePresence>
+              <div className="stat-box">
+                <span className="stat-label">Region / Depth</span>
+                <span className="stat-value">{activeLayer.depth}</span>
+              </div>
+            </div>
+            <p className="anatomy-desc">{activeLayer.description}</p>
+          </div>
         </div>
       </div>
     </section>

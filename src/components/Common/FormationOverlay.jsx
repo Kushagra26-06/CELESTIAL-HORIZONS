@@ -64,6 +64,7 @@ export default function FormationOverlay({ target, onComplete }) {
       <div className={`formation-stage ${isDeepSpace || isAnatomy ? 'is-3d' : ''}`}>
         {isDeepSpace ? (
           <DeepSpaceCanvas
+            objectId={target.objectId}
             color={target.color}
             isForming={true}
             prefersReducedMotion={prefersReducedMotion}

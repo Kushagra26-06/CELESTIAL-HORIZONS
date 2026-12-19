@@ -113,3 +113,39 @@ export function createStellarSurfaceTexture(baseHex = '#E9C878') {
   texture.needsUpdate = true;
   return texture;
 }
+
+/**
+ * Generates a tapered luminous tail texture for realistic meteors and comets.
+ */
+export function createMeteorTailTexture() {
+  const width = 256;
+  const height = 32;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  // Horizontal fade: bright head on the right (x=width), fading tail to the left (x=0)
+  const horiz = ctx.createLinearGradient(0, 0, width, 0);
+  horiz.addColorStop(0, 'rgba(180, 210, 255, 0)');
+  horiz.addColorStop(0.55, 'rgba(200, 224, 255, 0.22)');
+  horiz.addColorStop(0.92, 'rgba(245, 250, 255, 0.85)');
+  horiz.addColorStop(0.98, 'rgba(255, 255, 255, 1)');
+  horiz.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+  ctx.fillStyle = horiz;
+  ctx.fillRect(0, 0, width, height);
+
+  // Vertical soft falloff so edges are feathered, not boxy
+  ctx.globalCompositeOperation = 'destination-in';
+  const vert = ctx.createLinearGradient(0, 0, 0, height);
+  vert.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vert.addColorStop(0.5, 'rgba(0, 0, 0, 1)');
+  vert.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = vert;
+  ctx.fillRect(0, 0, width, height);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}

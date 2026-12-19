@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { DEEP_SPACE_OBJECTS } from '../../data/deepSpace';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
@@ -51,6 +50,7 @@ export default function DeepSpaceSection({ onPlayFormation }) {
         <div className="deep-space-viewer">
           <div className="deep-space-canvas-wrap">
             <DeepSpaceCanvas
+              objectId={active.id}
               color={active.color}
               prefersReducedMotion={prefersReducedMotion}
             />
@@ -64,6 +64,7 @@ export default function DeepSpaceSection({ onPlayFormation }) {
                 onPlayFormation &&
                 onPlayFormation({
                   type: 'deep-space',
+                  objectId: active.id,
                   name: active.name,
                   color: active.color,
                 })
@@ -73,22 +74,13 @@ export default function DeepSpaceSection({ onPlayFormation }) {
             </button>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.id}
-              className="deep-space-info"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-            >
-              <p className="telemetry-kicker">
-                {active.category} • {active.scale}
-              </p>
-              <h3>{active.name}</h3>
-              <p>{active.description}</p>
-            </motion.div>
-          </AnimatePresence>
+          <div className="deep-space-info">
+            <p className="telemetry-kicker">
+              {active.category} • {active.scale}
+            </p>
+            <h3>{active.name}</h3>
+            <p>{active.description}</p>
+          </div>
         </div>
       </div>
     </section>
